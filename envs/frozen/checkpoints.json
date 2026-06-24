@@ -1,0 +1,40 @@
+{
+  "foundation_stereo": {
+    "path": "~/perception_ws/FoundationStereo/pretrained_models/23-51-11/model_best_bp2.pth",
+    "exists": true,
+    "size_mb": 3298.5
+  },
+  "foundation_pose": {
+    "path": "~/perception_ws/FoundationPose/weights",
+    "exists": true,
+    "files": [
+      "2023-10-28-18-33-37/model_best.pth",
+      "2024-01-11-20-02-45/model_best.pth"
+    ]
+  },
+  "sam3": {
+    "path": "HF: facebook/sam3",
+    "cache": "~/.cache/huggingface"
+  },
+  "moge": {
+    "path": "HF: ruicheng/moge-vitl",
+    "exists": true
+  },
+  "capgrasp": {
+    "path": "~/CAPGrasp/checkpoints_2d/checkpoints_2d",
+    "exists": true,
+    "dirs": [
+      "evaluator_lr_0002_bs_200_scale_1_npoints_128_radius_02pointnet++_clusters_prerendered_0401",
+      "vae_lr_0002_bs_300_scale_1_npoints_128_radius_02_latent_size_4_position_constrained_orientation_constrained_continuous_equivariant_clusters_prerendered_continuous_equi_regloss"
+    ]
+  },
+  "graspgen": {
+    "path": "~/GraspGenModels/checkpoints",
+    "exists": true,
+    "files": [
+      "graspgen_franka_panda.yml",
+      "graspgen_single_suction_cup_30mm.yml",
+      "graspgen_robotiq_2f_140.yml"
+    ]
+  }
+}

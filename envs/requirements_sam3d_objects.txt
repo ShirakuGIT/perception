@@ -1,0 +1,64 @@
+# sam3d-objects env — Python 3.11, CUDA 12.1 (spconv) / 12.8 (torch)
+# Regenerated from frozen pip freeze (envs/frozen/sam3d-objects_pip_freeze.txt)
+#
+# IMPORTANT: spconv uses CUDA 12.1 binary (spconv-cu121) — compatible with CUDA 12.8 driver
+# IMPORTANT: CUDA_HOME must point to conda env prefix (for gsplat JIT):
+#   export CUDA_HOME=$CONDA_PREFIX  (set automatically by `conda run -n sam3d-objects`)
+#
+# Install: conda create -n sam3d-objects python=3.11
+#   conda install -n sam3d-objects -c conda-forge cuda-toolkit=12.1 -y
+#   conda activate sam3d-objects
+#   pip install -r this_file --extra-index-url https://download.pytorch.org/whl/cu128
+#   Then follow setup.sh for extra build steps (pytorch3d, kaolin from source)
+
+# PyTorch — CUDA 12.8
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+torchaudio==2.7.0+cu128
+
+# Core scientific
+numpy==1.26.4
+scipy==1.17.1
+
+# Vision
+opencv-python==4.9.0.80
+Pillow==12.2.0
+imageio==2.37.3
+
+# 3D / SAM3D specific
+trimesh==4.12.2
+gsplat==1.5.3
+spconv-cu121==2.3.8          # pre-built CUDA 12.1 wheel — DO NOT upgrade to cu128 (no wheel)
+einops==0.8.2
+omegaconf==2.3.0
+huggingface_hub==0.36.2
+accelerate==1.13.0
+safetensors==0.7.0
+pytorch-lightning==2.6.1
+torchmetrics==1.9.0
+moge @ git+https://github.com/microsoft/MoGe.git@a8c37341bc0325ca99b9d57981cc3bb2bd3e255b
+utils3d @ git+https://github.com/EasternJournalist/utils3d.git@3913c65d81e05e47b9f367250cf8c0f7462a0900
+lovely-numpy==0.2.23
+roma==1.5.1
+yacs
+tqdm
+matplotlib==3.10.9
+scikit-image==0.23.1
+pyrender==0.1.45
+PyOpenGL==3.1.0
+decord==0.6.0
+pycocotools==2.0.7
+ftfy==6.2.0
+
+# pytorch3d: build from source (see setup.sh) OR download nightly wheel:
+#   pip install "pytorch3d @ https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py311_cu128_pyt270/pytorch3d-0.7.9-cp311-cp311-linux_x86_64.whl"
+# pytorch3d==0.7.9  (pre-built on working system)
+
+# kaolin: build from source (see setup.sh)
+# kaolin==0.18.0  (pre-built on working system)
+
+# warp-lang (used by SAM3D for some ops)
+warp-lang==1.13.0
+
+# sam3d_objects from source:
+# cd ~/perception_ws/sam-3d-objects && pip install -e .

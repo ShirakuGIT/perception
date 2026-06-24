@@ -1,0 +1,83 @@
+diff --git a/grasp_gen/serving/zmq_server.py b/grasp_gen/serving/zmq_server.py
+index de85e42..31cb076 100644
+--- a/grasp_gen/serving/zmq_server.py
++++ b/grasp_gen/serving/zmq_server.py
+@@ -55,6 +55,20 @@ class GraspGenZMQServer:
+         self._sampler = GraspGenSampler(self._cfg)
+         logger.info("Model loaded and ready for inference")
+ 
++        # Cache gripper collision mesh for optional server-side collision filtering.
++        # WHY: laptop client cannot import grasp_gen.utils (no torch/trimesh deps there),
++        # so collision filtering must run server-side where the full package exists.
++        self._gripper_collision_mesh = None
++        try:
++            from grasp_gen.robot import get_gripper_info
++            self._gripper_collision_mesh = get_gripper_info(self._gripper_name).collision_mesh
++            logger.info(
++                "Gripper collision mesh cached (%d verts) for collision filtering",
++                len(self._gripper_collision_mesh.vertices),
++            )
++        except Exception as exc:
++            logger.warning("Collision mesh unavailable, filter disabled: %s", exc)
++
+         self._metadata = {
+             "gripper_name": self._gripper_name,
+             "model_name": self._model_name,
+@@ -139,9 +153,57 @@ class GraspGenZMQServer:
+             conf_np.max(),
+         )
+ 
++        # Optional server-side collision filter against a scene point cloud.
++        # WHY: object-centric inference ignores neighbor clutter; in a shelf the jaws
++        # collide with adjacent objects. filter_colliding_grasps samples the gripper
++        # mesh and rejects grasps whose gripper intersects scene points.
++        # Frame: grasps + scene_pc are mean-centered by the object PC centroid before
++        # filtering (translation-equivariant); mask maps back to world-frame grasps.
++        collision_free_mask = None
++        scene_pc = request.get("scene_pc")
++        if (
++            bool(request.get("filter_collisions", False))
++            and scene_pc is not None
++            and self._gripper_collision_mesh is not None
++        ):
++            try:
++                from grasp_gen.utils.point_cloud_utils import filter_colliding_grasps
++
++                scene_pc = np.asarray(scene_pc, dtype=np.float32)
++                center = point_cloud.mean(axis=0)
++                grasps_cent = grasps_np.copy()
++                grasps_cent[:, :3, 3] -= center
++                scene_cent = scene_pc - center
++
++                max_scene = int(request.get("max_scene_pts", 8192))
++                if len(scene_cent) > max_scene:
++                    idx = np.random.choice(len(scene_cent), max_scene, replace=False)
++                    scene_cent = scene_cent[idx]
++
++                tc = time.monotonic()
++                collision_free_mask = filter_colliding_grasps(
++                    scene_pc=scene_cent,
++                    grasp_poses=grasps_cent,
++                    gripper_collision_mesh=self._gripper_collision_mesh,
++                    collision_threshold=float(request.get("collision_threshold", 0.02)),
++                ).astype(bool)
++                logger.info(
++                    "Collision filter: %d/%d collision-free (%.1f ms)",
++                    int(collision_free_mask.sum()),
++                    len(collision_free_mask),
++                    (time.monotonic() - tc) * 1000,
++                )
++            except Exception as exc:
++                logger.exception("Collision filter failed (returning unfiltered): %s", exc)
++                collision_free_mask = None
++
+         return {
+             "grasps": grasps_np,
+             "confidences": conf_np,
+             "num_grasps": len(grasps_np),
++            "collision_free_mask": (
++                collision_free_mask if collision_free_mask is not None
++                else np.ones(len(grasps_np), dtype=bool)
++            ),
+             "timing": {"infer_ms": infer_ms},
+         }

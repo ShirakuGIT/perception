@@ -1,0 +1,7 @@
+"date: 2026-06-19T19:24:55+08:00"
+"hostname: workstation"
+"uname: Linux workstation 6.17.0-19-generic #19~24.04.2-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 6 23:08:46 UTC 2 x86_64 x86_64 x86_64 GNU/Linux"
+"nvidia_driver: 595.45.04"
+"gpu: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+"cuda_dirs: "
+"conda: conda 26.1.1"

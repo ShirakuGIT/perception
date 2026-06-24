@@ -1,0 +1,45 @@
+# config.yaml — installation config for the perception pipeline.
+# Copy to config.yaml and edit for your workstation. Env vars override these values
+# (see perception/config.py for the full env-var map). All `paths.*` default to live
+# under `paths.perception_ws` if left empty, so a single perception_ws edit often suffices.
+
+workstation:
+  host: user@workstation          # ssh destination for GPU stages (env: PERCEPTION_WS_HOST)
+  remote_tmp: /tmp/perception_pipe # scratch dir on the workstation (env: PERCEPTION_WS_TMP)
+
+paths:
+  perception_ws: ~/perception_ws              # root of the GPU repos (env: PERCEPTION_WS_ROOT)
+  conda: ~/miniconda3/bin/conda   # env: PERCEPTION_CONDA
+  # The following default to {perception_ws}/<repo> when empty:
+  foundation_stereo:      # {perception_ws}/FoundationStereo
+  foundation_pose_repo:   # {perception_ws}/FoundationPose
+  foundation_pose_module: # {perception_ws}/SceneComplete/scenecomplete/modules/FoundationPose
+  sam3d:                  # {perception_ws}/sam-3d-objects
+  run_fp:                 # {perception_ws}/run_foundationpose.py
+  fs_ckpt:                # {foundation_stereo}/pretrained_models/23-51-11/model_best_bp2.pth
+  # Grasp checkpoints (default to ~):
+  capgrasp_ckpt:          # ~/CAPGrasp/checkpoints_2d/checkpoints_2d
+  graspgen_root:          # ~/GraspGen
+  graspgen_cfg:           # ~/GraspGenModels/checkpoints/graspgen_franka_panda.yml
+  handeye: ~/calibration/handeye_result.json  # env: PERCEPTION_HANDEYE
+
+conda_envs:
+  foundation_stereo: foundation_stereo
+  sam3: sam3
+  sam3d_objects: sam3d-objects
+  foundationpose: foundationpose
+  graspgen: graspgen
+
+gpu:
+  device: "0"                       # env: CUDA_VISIBLE_DEVICES (GPU 1/2 may be busy)
+  cuda_home: /usr/local/cuda       # env: CUDA_HOME (gsplat JIT needs cuda headers)
+  xformers_disabled: true           # Hopper flash-attn crashes on Blackwell sm_120
+
+logging:
+  level: INFO                        # env: PERCEPTION_LOG_LEVEL (DEBUG|INFO|WARNING|ERROR)
+  file: ""                           # env: PERCEPTION_LOG_FILE (empty = stdout only)
+
+# Tabletop crop in the robot-base frame (xmin, ymin, zmin, xmax, ymax, zmax), metres.
+# Instance crops whose centroid falls outside this are dropped (kills robot base / background).
+# env: PERCEPTION_WORKSPACE=comma-separated
+workspace: [0.0, -0.60, 0.03, 0.55, 0.25, 0.40]

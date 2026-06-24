@@ -1,0 +1,82 @@
+{
+  "FoundationStereo": {
+    "path": "~/perception_ws/FoundationStereo",
+    "commit": "6e8806816b533e4d13ddbb95ffa907b797060a62",
+    "short": "6e88068",
+    "branch": "master",
+    "tag": "none",
+    "remote": "https://github.com/NVlabs/FoundationStereo.git",
+    "dirty_files": 0,
+    "dirty_diff": ""
+  },
+  "sam3": {
+    "path": "~/perception_ws/sam3",
+    "commit": "cb1ff794d3052cfc7af74254048df6a3f7443149",
+    "short": "cb1ff79",
+    "branch": "main",
+    "tag": "none",
+    "remote": "https://github.com/facebookresearch/sam3.git",
+    "dirty_files": 0,
+    "dirty_diff": ""
+  },
+  "sam-3d-objects": {
+    "path": "~/perception_ws/sam-3d-objects",
+    "commit": "81a82373a3a7f4cbb00bd5b32aaf6b4d0f659ddd",
+    "short": "81a8237",
+    "branch": "main",
+    "tag": "none",
+    "remote": "https://github.com/facebookresearch/sam-3d-objects.git",
+    "dirty_files": 17,
+    "dirty_diff": "M requirements.txt\n?? =0.0.28.post3\n?? environment_backup.yml\n?? environment_full_backup.yml\n?? input_data/\n?? input_for_sam3d.png\n?? make_mask.py\n?? notebook/__init__.py\n?? proto.ipynb\n?? proto_3d.py\n?? reconstructed_model.ply\n?? requirements_backup.txt\n?? run_on_my_data.py\n?? run_sam3d_foundationstereo.py\n?? sam3_segmentation_results/\n?? sam3d_objects/init.py\n?? splat.ply"
+  },
+  "FoundationPose": {
+    "path": "~/perception_ws/FoundationPose",
+    "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+    "short": "a1b694b",
+    "branch": "main",
+    "tag": "none",
+    "remote": "https://github.com/NVlabs/FoundationPose.git",
+    "dirty_files": 9,
+    "dirty_diff": "M bundlesdf/mycuda/common.cu\n M bundlesdf/mycuda/setup.py\n M run_demo.py\n?? bundlesdf/mycuda/common.cu.bak\n?? bundlesdf/mycuda/setup.py.bak\n?? debug_multi/\n?? depth_overlay.png\n?? run_registration.py\n?? sam3_segmentation_results/"
+  },
+  "pytorch3d": {
+    "path": "~/perception_ws/pytorch3d",
+    "commit": "b6a77ad7aaf41ed90fca80ce6a2bac3c462a7881",
+    "short": "b6a77ad",
+    "branch": "main",
+    "tag": "v0.7.9-26-gb6a77ad",
+    "remote": "https://github.com/facebookresearch/pytorch3d.git",
+    "dirty_files": 0,
+    "dirty_diff": ""
+  },
+  "kaolin": {
+    "path": "~/perception_ws/kaolin",
+    "commit": "d4466813162cf3dc80123baf6d6ada046fbc7a54",
+    "short": "d446681",
+    "branch": "master",
+    "tag": "v0.18.0-28-gd446681",
+    "remote": "https://github.com/NVIDIAGameWorks/kaolin.git",
+    "dirty_files": 0,
+    "dirty_diff": ""
+  },
+  "CAPGrasp": {
+    "path": "~/CAPGrasp",
+    "commit": "29ee9644dcc8642542ddc34794f86ddde695e258",
+    "short": "29ee964",
+    "branch": "main",
+    "tag": "none",
+    "remote": "https://github.com/wengzehang/CAPGrasp.git",
+    "dirty_files": 4,
+    "dirty_diff": "?? __pycache__/\n?? capgrasp_test.py\n?? capgrasp_zmq_server.py\n?? checkpoints_2d/checkpoints_2d/"
+  },
+  "GraspGen": {
+    "path": "~/GraspGen",
+    "commit": "a56d518f3b76ea2a432b5b838b3c68027d29be49",
+    "short": "a56d518",
+    "branch": "main",
+    "tag": "none",
+    "remote": "https://github.com/NVlabs/GraspGen.git",
+    "dirty_files": 3,
+    "dirty_diff": "M grasp_gen/serving/zmq_server.py\n?? grasp_gen/serving/zmq_server.py.bak.1779547550\n?? pointnet2_ops/build/"
+  }
+}

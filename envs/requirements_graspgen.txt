@@ -1,0 +1,53 @@
+# graspgen env — Python 3.10, CUDA 12.8
+# Regenerated from frozen pip freeze (envs/frozen/graspgen_pip_freeze.txt)
+#
+# Used for both CapGrasp (~/CAPGrasp) and GraspGen (~/GraspGen) grasp generation.
+# CapGrasp checkpoint: ~/CAPGrasp/checkpoints_2d/checkpoints_2d/
+# GraspGen checkpoint: ~/GraspGenModels/checkpoints/graspgen_franka_panda.yml
+#
+# Install: conda create -n graspgen python=3.10 && conda activate graspgen
+#   pip install -r this_file --extra-index-url https://download.pytorch.org/whl/cu128
+#   cd ~/CAPGrasp && pip install -e . (if setup.py present)
+#   cd ~/GraspGen && pip install -e . (if setup.py present)
+
+# PyTorch — CUDA 12.8
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+
+# Core scientific
+numpy==1.26.4
+scipy==1.15.3
+
+# Vision
+Pillow==12.2.0
+imageio==2.37.3
+
+# 3D
+trimesh==4.5.3
+open3d==0.19.0
+pyrender==0.1.45
+PyOpenGL==3.1.0
+
+# spconv (CapGrasp uses spconv-cu120, not cu121 like sam3d)
+spconv-cu120==2.3.6
+
+# PyTorch Geometric (GraspGen graph ops)
+torch-geometric==2.7.0
+torch_cluster==1.6.3+pt27cu128
+torch_scatter==2.1.2+pt27cu128
+
+# ML
+transformers==4.48.3
+timm==1.0.15
+huggingface-hub==0.25.2
+safetensors==0.7.0
+accelerate==1.13.0
+omegaconf==2.3.0
+
+# Misc
+matplotlib==3.10.9
+
+# CapGrasp from source:
+# cd ~/CAPGrasp && pip install -e . (if setup.py present)
+# GraspGen from source:
+# cd ~/GraspGen && pip install -e . (if setup.py present)

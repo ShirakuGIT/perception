@@ -1,0 +1,37 @@
+# sam3 env — Python 3.12, CUDA 12.8
+# Regenerated from frozen pip freeze (envs/frozen/sam3_pip_freeze.txt)
+# Install: conda create -n sam3 python=3.12 && conda activate sam3
+#   pip install -r this_file --extra-index-url https://download.pytorch.org/whl/cu128
+#   pip install -e ~/perception_ws/sam3
+
+# PyTorch — CUDA 12.8 wheels
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+
+# Core scientific
+numpy==1.26.4
+scipy==1.17.1
+
+# Vision / segmentation
+opencv-python==4.11.0.86
+Pillow==12.1.1
+imageio==2.37.3
+
+# Transformers / CLIP / SAM3
+transformers==5.8.0
+accelerate==1.13.0
+safetensors==0.7.0
+huggingface_hub==1.13.0
+timm==1.0.26
+einops==0.8.2
+flash_attn_3==3.0.0
+
+# SAM3 extra
+decord==0.6.0
+scikit-image==0.26.0
+pycocotools==2.0.11
+ftfy==6.1.1
+matplotlib==3.10.9
+
+# sam3 from source (sam3 package itself)
+# pip install -e ~/perception_ws/sam3

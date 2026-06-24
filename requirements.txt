@@ -1,0 +1,9 @@
+# Laptop-side / orchestrator + test deps (GPU conda envs have their own in envs/).
+numpy
+scipy
+pyyaml
+matplotlib
+trimesh
+imageio
+imageio-ffmpeg
+opencv-python-headless

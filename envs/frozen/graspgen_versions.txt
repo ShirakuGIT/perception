@@ -1,0 +1,14 @@
+torch=2.7.0+cu128
+torchvision=0.22.0+cu128
+spconv=2.3.6
+timm=1.0.15
+transformers=4.48.3
+trimesh=4.5.3
+open3d=0.19.0
+scipy=1.15.3
+numpy=1.26.4
+imageio=2.37.3
+PIL=12.2.0
+torch_cuda=12.8
+cuda_available=True
+arch_list=['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120', 'compute_120']

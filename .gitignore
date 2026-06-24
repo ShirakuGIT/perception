@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Config (contains machine-specific paths/IPs — copy from .example)
+config.yaml
+scene.yaml
+*.local.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.vulture
+
+# Large pipeline outputs (not for git — use release artifacts)
+docs/test_run_outputs/aligned_meshes/
+docs/test_run_outputs/*.glb
+docs/test_run_outputs/depth_fs*.png
+docs/test_run_outputs/rgb.png
+
+# Frozen env backups (too large for git — stay on workstation)
+envs/frozen/*.tar.gz
+env_backups/
+
+# Sphinx build output
+docs/_build/

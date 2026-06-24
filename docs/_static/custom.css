@@ -1,0 +1,17 @@
+/* Furo theme overrides for better content width */
+.content {
+    max-width: 48rem;
+}
+
+.sd-card {
+    width: 100%;
+}
+
+.sd-card-body {
+    padding: 1.2rem 1.5rem;
+}
+
+/* Code blocks: don't force narrow */
+.highlight {
+    max-width: 100%;
+}

@@ -1,0 +1,30 @@
+# scene.yaml — per-scene object list. Drop this in a capture dir (or pass via --scene / $PERCEPTION_SCENE).
+# Edit per scene: text = name = identity. Keep one entry per physical object; add a catch-all
+# (e.g. "spray bottle") for occluded extras so they aren't mis-assigned by CLIP+Hungarian.
+
+# Closed known-object set for CLIP + Hungarian naming (the grasp + unified pipelines).
+known_names:
+  - ritz crackers box
+  - pocky snack box
+  - blue cleaner box
+  - orange baking soda box
+  - potato chips can
+  - green shampoo bottle
+  - hansaplast bandage box
+  - charcoal toothpaste box
+  - spray bottle
+
+# Generic SAM3 prompts for the WHERE stage (segmentation). Identity comes from CLIP, not these.
+generic_prompts:
+  - box
+  - can
+  - bottle
+
+# Localization prompts for the perception pipeline (run_pipeline.py / pipeline.py).
+# Use color+shape, NOT brand names (brand names score ~0.10 in SAM3 -> wrong-object fallback).
+# Each entry: {name, slug?, fallbacks?}
+prompts:
+  - name: black spray can
+    fallbacks: [spray can, aerosol can]
+  - name: red cracker box
+    fallbacks: [cardboard box, rectangular box]

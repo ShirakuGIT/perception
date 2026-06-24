@@ -1,0 +1,37 @@
+# foundation_stereo env — Python 3.11, CUDA 12.8
+# Regenerated from frozen pip freeze (envs/frozen/foundation_stereo_pip_freeze.txt)
+# Install: conda create -n foundation_stereo python=3.11 && conda activate foundation_stereo
+#   pip install -r this_file --extra-index-url https://download.pytorch.org/whl/cu128
+#   cd ~/perception_ws/FoundationStereo && pip install -e . (if setup.py present)
+
+# PyTorch — CUDA 12.8 wheels (Blackwell sm_120 compatible)
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+torchaudio==2.7.0+cu128
+
+# Core scientific
+numpy==2.4.6
+scipy==1.17.1
+
+# Vision
+opencv-python-headless==4.13.0.92
+opencv-contrib-python==4.13.0.92
+Pillow==12.2.0
+imageio==2.37.3
+
+# FoundationStereo specific
+omegaconf==2.3.0
+einops==0.8.2
+timm==1.0.27
+matplotlib==3.10.9
+safetensors==0.7.0
+huggingface_hub==1.15.0
+xformers==0.0.30           # disabled at runtime via XFORMERS_DISABLED=1 on Blackwell
+
+# 3D
+open3d==0.19.0
+trimesh==4.12.2
+scikit-image==0.26.0
+
+# Misc
+ruamel.yaml==0.19.1
